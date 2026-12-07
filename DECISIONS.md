@@ -37,3 +37,10 @@ One line per non-obvious choice.
 - Payback: months = max(1, ceil(sales cycle days / 30)) if one sale's contribution covers CAC, else not recovered. Repeat purchases appear only as a separate longer-horizon figure.
 - Path rules: economics fail -> repair; operational ceiling lowest -> expand capacity first; otherwise fill capacity. Expansion cost and lead time are not modelled.
 - Tests use the workbook's coach and agency cases as plain numbers. The agency capacity uses one delivery resource (100 hours/week, 10 hours per client) instead of the workbook's role-by-role slots, so the agency cases are not reproduced exactly.
+- `/calculator` (step 5): one client component (`CalculatorApp`) holds the form state in memory only. No network calls, no cookies, no storage; confirmed in a browser run (no fetch/XHR, storage length 0). Results update 200ms after typing stops; field errors show after a field is first left.
+- Fields start empty (nothing is silently filled). Only the four "Your rules" policy fields are pre-filled, with the agreed defaults, inside an optional section. "Try it with example numbers" is a user-triggered button, not a default.
+- Scenario toggle is a radio group styled as a segmented control (native keyboard and screen-reader support). The description under it is generated from the engine's factors so it cannot drift.
+- The economic ceiling is shown as headroom (for example "1.63x headroom", or "Above the limit"), not as a customer count, because it is a ratio of allowable CAC to CAC.
+- Mobile: the result sits below the form, so a bar pinned to the bottom shows the media budget with a "See result" link until the result is on screen.
+- Copy as plain text only; no numbers go into the URL.
+- Percent fields are typed as percentages and converted to fractions before the engine runs. Engine messages about fractions are translated in the form.
