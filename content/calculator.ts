@@ -257,3 +257,16 @@ export const pageCopy = {
     "Answer a few questions about what each client is worth, what your team can deliver and the cash you hold. The calculator shows how many new clients you can profitably win, serve and fund, and what that means for your ad budget.",
   privacy: "Your numbers stay on this page.",
 };
+
+// Full-report call to action. PLACEHOLDER copy. Email capture and PDF delivery are not built yet
+// (Francis, 2026-12-07), so the panel below says so instead of collecting anything.
+// When it is built (CLAUDE.md section 9): explicit opt-in only, after the result, one field, a
+// plain-language consent line, and a clear note on what is sent. Update the "your numbers stay on
+// this page" lines everywhere at the same time.
+export const reportCta = {
+  title: "This is part of the story",
+  body: "What you see here is the first part of your result. Get the full report as a PDF to go further.",
+  button: "Get my full report (PDF)",
+  notLive:
+    "Report delivery is not switched on yet. When it is, you will enter your email here, we will say exactly what is sent, and your numbers will only be sent if you agree. Until then, your numbers stay on this page.",
+};

@@ -11,3 +11,6 @@
 - [ ] Calculator copy: headline, intro, field labels and helpers, scenario wording, result headings and warnings (`content/calculator.ts`)
 - [ ] Calculator metadata title and description (`app/calculator/page.tsx`)
 - [ ] Scenario multipliers (workbook's illustrative ranges) and the defaults for keep-after-CAC (50%), utilisation (85%), reserve (2 months) and payback tolerance (3 months)
+- [ ] How it works, method, FAQ and footer copy (`content/home.ts`), including the "four checks" framing and the preview's fourth row
+- [ ] Full-report CTA copy, email capture, consent wording and PDF delivery (`content/calculator.ts`, `components/calculator/ReportCta.tsx`); the audit upsell inside the PDF
+- [ ] Manifesto: the nav link still points to a placeholder anchor (no section or page exists)
