@@ -42,7 +42,7 @@ export function NumberField({ def, value, error, onChange, onBlur }: Props) {
           onBlur={onBlur}
           aria-invalid={error ? true : undefined}
           aria-describedby={error ? `${helperId} ${errorId}` : helperId}
-          className="min-w-0 flex-1 bg-transparent text-[19px] text-ink outline-none focus-visible:!shadow-none focus-visible:!outline-none"
+          className="h-full min-w-0 flex-1 bg-transparent text-[19px] text-ink outline-none focus-visible:!shadow-none focus-visible:!outline-none"
         />
         {def.suffix && (
           <span aria-hidden="true" className="shrink-0 text-[15px] text-muted">

@@ -7,7 +7,7 @@ export function Header() {
   return (
     <header className="relative">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-5 lg:px-16 lg:py-6">
-        <Link href="/" aria-label="Investable Growth home" className="rounded-btn">
+        <Link href="/" aria-label="Investable Growth home" className="inline-flex min-h-11 items-center rounded-btn">
           <Logo />
         </Link>
 
@@ -16,7 +16,7 @@ export function Header() {
             <a
               key={link.href}
               href={link.href}
-              className="text-[17px] text-ink hover:text-green"
+              className="inline-flex min-h-11 items-center text-[17px] text-ink hover:text-green"
             >
               {link.label}
             </a>
