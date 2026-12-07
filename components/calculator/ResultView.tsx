@@ -9,6 +9,7 @@ import {
 } from "@/content/calculator";
 import { disclaimer } from "@/content/home";
 import { money, num } from "./format";
+import { ReportCta } from "./ReportCta";
 import { explanationFor, headingFor, summaryText } from "./summaryText";
 
 type Assumption = { label: string; value: string };
@@ -27,11 +28,22 @@ export function ResultView({ result, assumptions, scenarioNote }: Props) {
         {result.status === "ok" ? <Ready result={result} /> : <Waiting count={result.issues.length} />}
       </div>
 
-      {result.status === "ok" && <CopyButton text={summaryText(result)} />}
+      {result.status === "ok" && (
+        <>
+          <ReportCta />
+          <CopyButton text={summaryText(result)} />
+        </>
+      )}
 
-      <details className="mt-4 rounded-card border border-line bg-white px-4 pb-4">
-        <summary className="flex min-h-14 cursor-pointer items-center text-[17px] font-semibold text-green">
+      <details className="group mt-4 rounded-card border border-line bg-white px-4 open:pb-4">
+        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-semibold text-green [&::-webkit-details-marker]:hidden">
           Show my assumptions
+          <span
+            aria-hidden="true"
+            className="shrink-0 text-[24px] font-normal leading-none transition-transform duration-200 ease-out group-open:rotate-45"
+          >
+            +
+          </span>
         </summary>
         <div className="t-small mt-3 space-y-4 text-ink">
           <p>{scenarioNote}</p>

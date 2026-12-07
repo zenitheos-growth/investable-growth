@@ -192,9 +192,17 @@ export function CalculatorApp() {
             </>
           );
           return group.advanced ? (
-            <details key={group.id} className="rounded-card border border-line bg-white px-4 pb-4">
-              <summary className="flex min-h-14 cursor-pointer items-center text-[19px] font-semibold text-green">
-                {group.title} <span className="t-small font-normal text-muted">(optional)</span>
+            <details key={group.id} className="group rounded-card border border-line bg-white px-4 open:pb-4">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 text-[19px] font-semibold text-green [&::-webkit-details-marker]:hidden">
+                <span>
+                  {group.title} <span className="t-small font-normal text-muted">(optional)</span>
+                </span>
+                <span
+            aria-hidden="true"
+            className="shrink-0 text-[24px] font-normal leading-none transition-transform duration-200 ease-out group-open:rotate-45"
+          >
+            +
+          </span>
               </summary>
               {body}
             </details>
