@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
+/* Brand tokens (CLAUDE.md section 4). Do not add colours outside this table without asking. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --green: #0f3d2e;
+  --paper: #f3f5ec;
+  --lemon: #e6f25c;
+  --lemon-deep: #5b6b00;
+  --ink: #17201b;
+  --muted: #5a6359;
+  --line: #d6dace;
+  --green-700: #2f6b55;
+  --green-500: #5e8f7b;
+  --green-100: #dce7df;
+  --positive: #2a7a4b;
+  --caution: #8a5a00;
+  --risk: #b0362b;
+  --info: #2f5d8a;
+  --white: #ffffff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-green: var(--green);
+  --color-paper: var(--paper);
+  --color-lemon: var(--lemon);
+  --color-lemon-deep: var(--lemon-deep);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-green-700: var(--green-700);
+  --color-green-500: var(--green-500);
+  --color-green-100: var(--green-100);
+  --color-positive: var(--positive);
+  --color-caution: var(--caution);
+  --color-risk: var(--risk);
+  --color-info: var(--info);
+  --color-white: var(--white);
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+
+  --radius-card: 12px;
+  --radius-calc: 20px;
+  --radius-btn: 10px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 27px;
+  font-variant-numeric: tabular-nums;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    color: var(--green);
+    text-wrap: balance;
+  }
+}
+
+/* Visible focus: 2px green outline plus a soft lemon-tint halo */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 5px rgb(230 242 92 / 0.45);
+}
+
+/* Type scale (CLAUDE.md section 4) */
+.t-display {
+  font-size: 72px;
+  line-height: 76px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.t-h1 {
+  font-size: 42px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+.t-h2 {
+  font-size: 32px;
+  line-height: 40px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.t-h3 {
+  font-size: 22px;
+  line-height: 30px;
+  font-weight: 600;
+}
+.t-small {
+  font-size: 14px;
+  line-height: 21px;
+}
+.t-label {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .t-h1 {
+    font-size: 68px;
+    line-height: 1.03;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
