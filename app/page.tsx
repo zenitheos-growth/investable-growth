@@ -9,7 +9,7 @@ import { tagline } from "@/content/home";
 export default function Home() {
   return (
     <>
-      <main>
+      <main id="main">
         <Hero />
         <TaglineBand tagline={tagline} />
         <HowItWorks />

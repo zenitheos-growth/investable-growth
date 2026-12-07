@@ -51,3 +51,10 @@ One line per non-obvious choice.
 - "Details" summaries use an explicit +/x indicator because a flex summary hides the browser marker.
 - Favicon (Francis, 2026-12-07): coloured micro mark on a Ledger Green tile with paper coins and the lemon ring, built from the kit's own favicon geometry (same 0.86 scale and tile) with brand colours. Files `favicon-colour.svg`, `-16/-32.png`, `.ico` and `apple-touch-icon-colour.png` in `public/brand/kit/`. The mark is not redrawn. At 16px the lemon ring is a speck; the coin cluster still reads. Still to test in a real browser tab (CLAUDE.md section 5).
 - pp/favicon.ico (the default Next.js icon from create-next-app) replaced with the coloured icon, since Next serves it at /favicon.ico ahead of the metadata icons.
+
+## Step 7: metadata, SEO and accessibility
+- Site origin comes from `NEXT_PUBLIC_SITE_URL`, then Netlify's `URL`, then localhost (`lib/site.ts`). Set `NEXT_PUBLIC_SITE_URL` in Netlify once the domain is chosen, so canonicals, the sitemap and social images use it.
+- `sitemap.xml` and `robots.txt` are generated (`app/sitemap.ts`, `app/robots.ts`); both pages are listed and indexable.
+- Open Graph image is a static 1200x630 PNG (stacked white lockup on Ledger Green, with the tagline), at `app/opengraph-image.png` and a copy in `app/calculator/`, because a page that sets its own `openGraph` does not inherit the root image. Twitter uses the same image.
+- Accessibility pass at 360, 768 and 1024: no horizontal overflow, one h1 per page, landmarks present, all controls named or labelled, and every visible control at least 44px (logo link, desktop nav links and calculator inputs were enlarged). Added a "Skip to content" link.
+- The calculator page has no footer; the footer's in-page anchors point at the home page, so it is left off for now.

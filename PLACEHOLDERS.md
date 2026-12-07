@@ -5,7 +5,8 @@
 - [ ] Page title and meta description (`app/layout.tsx`)
 - [ ] Manifesto text and page (nav link "Manifesto" points to a placeholder)
 - [ ] Legal text for terms and privacy, and the exact Zenitheos Growth entity wording
-- [ ] Domain, contact email, social handles, analytics choice
+- [ ] Domain (then set NEXT_PUBLIC_SITE_URL in Netlify), contact email, social handles, analytics choice
+- [ ] Open Graph image and per-page titles/descriptions (app/opengraph-image.png, metadata in app/layout.tsx and app/calculator/page.tsx)
 - [ ] Whether the footer shows any proof or case studies (default: none)
 - [ ] FAQ and method section copy
 - [ ] Calculator copy: headline, intro, field labels and helpers, scenario wording, result headings and warnings (`content/calculator.ts`)
